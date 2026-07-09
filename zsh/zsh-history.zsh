@@ -63,14 +63,25 @@ SAVEHIST=10000
 alias hh=hstr                    # hh to be alias for hstr
 setopt histignorespace           # skip cmds w/ leading space from history
 hstr_no_tiocsti() {
+    setopt localoptions extendedglob
     zle -I
     { HSTR_OUT="$( { </dev/tty hstr ${BUFFER}; } 2>&1 1>&3 3>&- )"; } 3>&1;
-    BUFFER="${HSTR_OUT}"
+    # hstr on some distros (e.g. older Ubuntu builds) appends a trailing
+    # newline; a BUFFER ending in \n makes zsh treat the line as unfinished,
+    # so Enter never executes it. Strip trailing whitespace/newlines.
+    BUFFER="${HSTR_OUT%%[[:space:]]#}"
     CURSOR=${#BUFFER}
-    zle redisplay
+    zle reset-prompt
 }
 zle -N hstr_no_tiocsti
+# Bind Up to hstr in BOTH cursor-key modes: normal (^[[A) and application
+# (^[OA). WSL terminals commonly run in application cursor mode, where Up
+# sends ^[OA, so binding only ^[[A silently does nothing there.
 bindkey '^[[A' hstr_no_tiocsti
+bindkey '^[OA' hstr_no_tiocsti
+# terminfo fallback for any terminal that reports a different Up (kcuu1 -> key cursor up 1) sequence
+zmodload -i zsh/terminfo 2>/dev/null
+[[ -n ${terminfo[kcuu1]} ]] && bindkey "${terminfo[kcuu1]}" hstr_no_tiocsti
 export HSTR_TIOCSTI=n
 export HSTR_CONFIG=hicolor,raw-history-view,prompt-bottom
 
