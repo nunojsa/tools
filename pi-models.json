@@ -9,54 +9,67 @@
       },
       "models": [
         {
-          "id": "@vertexai-global/anthropic.claude-sonnet-4-5@20250929",
-          "name": "Claude Sonnet 4.5 (via Vertex)",
-          "contextWindow": 200000,
-          "maxTokens": 64000,
-          "reasoning": true
-        },
-        {
-          "id": "@vertexai-global/anthropic.claude-opus-4-6",
-          "name": "Claude Opus 4.6 (1M context via Vertex)",
-          "contextWindow": 1000000,
-          "maxTokens": 128000,
-          "reasoning": true
-        },
-        {
-          "id": "@gcp-vertexai-us-global-integration/anthropic.claude-opus-4-8",
-          "name": "Claude Opus 4.8 (via Vertex)",
+          "id": "@gcp-vertexai-us-global-integration/anthropic.claude-opus-5",
+          "name": "Claude Opus 5 (via Vertex)",
           "contextWindow": 1000000,
           "maxTokens": 128000,
           "reasoning": true,
+          "input": ["text", "image"],
+          "cost": { "input": 5, "output": 25, "cacheRead": 0.5, "cacheWrite": 6.25 },
+          "thinkingLevelMap": {
+            "xhigh": "xhigh",
+            "max": "max"
+          },
           "compat": {
             "forceAdaptiveThinking": true
           }
         },
         {
-          "id": "@bedrock-global/us.anthropic.claude-opus-4-6-v1",
-          "name": "Claude Opus 4.6 (via Bedrock)",
-          "contextWindow": 1000000,
-          "maxTokens": 128000,
-          "reasoning": true
-        },
-        {
-          "id": "@bedrock-global/us.anthropic.claude-opus-4-8",
-          "name": "Claude Opus 4.8 (via Bedrock)",
+          "id": "@gcp-vertexai-us-global-integration/anthropic.claude-sonnet-5",
+          "name": "Claude Sonnet 5 (via Vertex)",
           "contextWindow": 1000000,
           "maxTokens": 128000,
           "reasoning": true,
+          "input": ["text", "image"],
+          "cost": { "input": 2, "output": 10, "cacheRead": 0.2, "cacheWrite": 2.5 },
+          "thinkingLevelMap": {
+            "xhigh": "xhigh",
+            "max": "max"
+          },
           "compat": {
             "forceAdaptiveThinking": true
           }
         },
         {
-          "id": "@bedrock-global/us.anthropic.claude-sonnet-4-5-20250929-v1:0",
-          "name": "Claude Sonnet 4.5 (via Bedrock)",
-          "contextWindow": 200000,
-          "maxTokens": 64000,
+          "id": "@bedrock-global/us.anthropic.claude-opus-5",
+          "name": "Claude Opus 5 (via Bedrock)",
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
           "reasoning": true,
+          "input": ["text", "image"],
+          "cost": { "input": 5, "output": 25, "cacheRead": 0.5, "cacheWrite": 6.25 },
+          "thinkingLevelMap": {
+            "xhigh": "xhigh",
+            "max": "max"
+          },
           "compat": {
-            "supportsEagerToolInputStreaming": false
+            "forceAdaptiveThinking": true
+          }
+        },
+        {
+          "id": "@bedrock-global/us.anthropic.claude-sonnet-5",
+          "name": "Claude Sonnet 5 (via Bedrock)",
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true,
+          "input": ["text", "image"],
+          "cost": { "input": 2, "output": 10, "cacheRead": 0.2, "cacheWrite": 2.5 },
+          "thinkingLevelMap": {
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "compat": {
+            "forceAdaptiveThinking": true
           }
         }
       ]
@@ -70,16 +83,45 @@
       },
       "models": [
         {
-          "id": "@azure-openai-eus-global/gpt-5.5-mini-dzs",
+          "id": "@azure-openai-eus2-global/gpt-5.5-mini-dzs",
           "name": "GPT 5.5 mini (via azure)",
           "contextWindow": 400000,
-          "maxTokens": 128000
+          "maxTokens": 128000,
+          "reasoning": true,
+          "input": ["text", "image"],
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          },
+          "compat": {
+            "supportsReasoningEffort": true
+          }
         },
         {
           "id": "@azure-openai-eus2-global/gpt-5.5-dzs",
           "name": "GPT 5.5 (via azure)",
+          "api": "openai-responses",
           "contextWindow": 400000,
-          "maxTokens": 128000
+          "maxTokens": 128000,
+          "reasoning": true,
+          "input": ["text", "image"],
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          },
+          "compat": {
+            "supportsStrictMode": true
+          }
         }
       ]
     }
