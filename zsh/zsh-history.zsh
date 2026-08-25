@@ -46,15 +46,25 @@ SAVEHIST=10000
 [[ -n ${TMUX_PANE} ]] && {
 	HISTFILE_LOCAL="$HOME/.zsh_history_${TMUX_PANE/\%/}"
 
-	# This dance ensures that the local, per pane history file will start with
-	# the same history as the global history file (at this point in time).
-	fc -p ${HISTFILE_GLOBAL}
-	fc -W ${HISTFILE_LOCAL}
-	fc -p ${HISTFILE_LOCAL}
-
 	autoload -Uz add-zsh-hook
 	add-zsh-hook zshaddhistory __local_hist_handle
-	add-zsh-hook zshexit __rm_local_hist_file
+
+	# Only the first shell in the pane owns the local file. Nested interactive
+	# shells (a plain 'zsh', a sub-shell spawned by some tool, ...) inherit
+	# TMUX_PANE and thus compute the same HISTFILE_LOCAL, so
+	# they must not run the dance below: 'fc -W' would replace the pane history
+	# with a snapshot of the global one and the zshexit hook would remove the
+	# file, both behind the back of the parent shell still running in the pane.
+	[[ -z ${ZSH_PANE_HIST_OWNER} ]] && {
+		# This dance ensures that the local, per pane history file will start with
+		# the same history as the global history file (at this point in time).
+		fc -p ${HISTFILE_GLOBAL}
+		fc -W ${HISTFILE_LOCAL}
+		fc -p ${HISTFILE_LOCAL}
+
+		add-zsh-hook zshexit __rm_local_hist_file
+		export ZSH_PANE_HIST_OWNER=$$
+	}
 	# Need to export it so HSTR can read from it
 	export HISTFILE=${HISTFILE_LOCAL}
 } || HISTFILE=${HISTFILE_GLOBAL}
