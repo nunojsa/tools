@@ -6,7 +6,7 @@ CFG_FILE=${1:-$HOME/.local/share/remote-connect.txt}
 LOG_FILE=$HOME/.local/share/remote-connect.log
 
 get_parameter() {
-	cat ${CFG_FILE} | grep "${1}=" | sed "s/${1}=//"
+	cat ${CFG_FILE} | grep "${1}=" | grep -ve "^#" | sed "s/${1}=//"
 }
 
 do_connect() {
