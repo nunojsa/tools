@@ -83,12 +83,14 @@
       },
       "models": [
         {
-          "id": "@azure-openai-eus2-global/gpt-5.5-mini-dzs",
-          "name": "GPT 5.5 mini (via azure)",
-          "contextWindow": 400000,
+          "id": "@azure-openai-eus-global/gpt-5.6-sol-dzs",
+          "name": "GPT 5.6 Sol (via azure)",
+          "api": "openai-responses",
+          "contextWindow": 1050000,
           "maxTokens": 128000,
           "reasoning": true,
           "input": ["text", "image"],
+          "cost": { "input": 4, "output": 20, "cacheRead": 0.4, "cacheWrite": 5 },
           "thinkingLevelMap": {
             "off": "none",
             "minimal": null,
@@ -96,20 +98,22 @@
             "medium": "medium",
             "high": "high",
             "xhigh": "xhigh",
-            "max": null
+            "max": "max"
           },
           "compat": {
-            "supportsReasoningEffort": true
+            "supportsStrictMode": true,
+            "supportsOpenAIGrammarTools": true
           }
         },
         {
-          "id": "@azure-openai-eus2-global/gpt-5.5-dzs",
-          "name": "GPT 5.5 (via azure)",
+          "id": "@azure-openai-eus-global/gpt-5.6-terra-dzs",
+          "name": "GPT 5.6 Terra (via azure)",
           "api": "openai-responses",
-          "contextWindow": 400000,
+          "contextWindow": 1050000,
           "maxTokens": 128000,
           "reasoning": true,
           "input": ["text", "image"],
+          "cost": { "input": 2, "output": 12, "cacheRead": 0.2, "cacheWrite": 2.5 },
           "thinkingLevelMap": {
             "off": "none",
             "minimal": null,
@@ -117,10 +121,34 @@
             "medium": "medium",
             "high": "high",
             "xhigh": "xhigh",
-            "max": null
+            "max": "max"
           },
           "compat": {
-            "supportsStrictMode": true
+            "supportsStrictMode": true,
+            "supportsOpenAIGrammarTools": true
+          }
+        },
+        {
+          "id": "@azure-openai-eus-global/gpt-5.6-luna-dzs",
+          "name": "GPT 5.6 Luna (via azure)",
+          "api": "openai-responses",
+          "contextWindow": 1050000,
+          "maxTokens": 128000,
+          "reasoning": true,
+          "input": ["text", "image"],
+          "cost": { "input": 0.2, "output": 1.2, "cacheRead": 0.02, "cacheWrite": 0.25 },
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "compat": {
+            "supportsStrictMode": true,
+            "supportsOpenAIGrammarTools": true
           }
         }
       ]
