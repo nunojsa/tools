@@ -3,6 +3,7 @@
 	name = Nuno Sá
 [credential]
 	helper = store
+	useHttpPath = true
 [diff]
 	tool = meld
 	algorithm = histogram
@@ -51,4 +52,12 @@
 	updateRefs = true
 [color]
 	ui = auto
+
+[credential "https://github.com"]
+	helper =
+	helper = !/usr/bin/gh auth git-credential
+
+[credential "https://github.com/adi-innersource"]
+	helper =
+	helper = "!f(){ test \"$1\" = get && { echo username=Nuno-Sa_adi; echo \"password=$(gh auth token -u Nuno-Sa_adi)\"; }; };f"
 
