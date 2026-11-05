@@ -18,6 +18,11 @@
 [push]
 	default = current
 	autoSetupRemote = true
+[sendemail]
+	sendmailCmd = /usr/bin/msmtp
+	smtpServer = /usr/bin/msmtp
+	suppressCc = self
+	b4-really-reflect-via = /usr/bin/msmtp
 [b4]
 	send-endpoint-web = https://lkml.kernel.org/_b4_submit
 [alias]
