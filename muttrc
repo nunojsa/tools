@@ -1,0 +1,120 @@
+set sendmail = "/usr/bin/msmtp -a adi"
+set realname = "Nuno Sá"
+set from = "nuno.sa@analog.com"
+
+# Local Maildir settings for receiving mail
+set mbox_type = Maildir
+set spoolfile = "+linux-threads" # Your primary inbox folder
+set record = "+Sent"
+set postponed = "+Drafts"
+
+set folder = "~/Mail"
+mailboxes +linux-threads +linux-iio +linux-analog +Sent +Drafts
+
+set mark_old = no
+set pager_stop = yes
+
+# Periodically check for new mail in the currently active folder
+set mail_check = 10 # Check every 10 seconds
+
+# How long to wait for user input before checking for new mail or other idle tasks
+set timeout = 5
+
+# Notification
+set new_mail_command = "notify-send -u critical -i mail 'New Mail!' 'You have new messages!'"
+
+# Text and display settings for LKML compatibility
+set send_charset = "utf-8"
+set arrow_cursor = yes
+set pager_index_lines = 10
+set editor = "vim -c 'set spell spelllang=en'"
+
+unset strict_threads
+unset text_flowed
+set wrap = 0
+
+set use_threads = yes
+set thread_received = yes
+set sort = reverse-last-date-received
+set sort_aux = date-received
+
+set fast_reply = yes
+set include = yes
+set reply_to = ask-yes
+set edit_headers = yes
+set menu_scroll = yes
+set reverse_name = no
+
+unset hide_thread_subject
+set delete = yes
+
+startup-hook 'set my_lei=`sh -c "lei up --all" >/dev/null 2>&1 </dev/null & echo x`'
+
+folder-hook . "push <collapse-all>"
+
+# Breadcrumb for ~/.local/bin/mutt-peek: record the folder we just entered so
+# that <F8> (here) and <F8> in vim can both open a peek pane on it.
+# The backticks MUST be inside single quotes - that defers expansion to
+# hook-fire time instead of startup, which is what makes this per-folder.
+#folder-hook 'linux-threads' 'set my_peek=`echo ~/Mail/linux-threads > /tmp/mutt-peek-folder; echo x`'
+#folder-hook 'linux-iio'     'set my_peek=`echo ~/Mail/linux-iio     > /tmp/mutt-peek-folder; echo x`'
+#folder-hook 'linux-analog'  'set my_peek=`echo ~/Mail/linux-analog  > /tmp/mutt-peek-folder; echo x`'
+#folder-hook 'Sent'          'set my_peek=`echo ~/Mail/Sent          > /tmp/mutt-peek-folder; echo x`'
+
+unbind index \CD
+bind index D delete-thread
+
+bind index z collapse-thread
+
+bind index,pager <C-Up> sidebar-prev
+# Ctrl-P – Previous Mailbox
+bind index,pager <C-Down> sidebar-next
+# Ctrl-N – Next Mailbox
+bind index,pager <C-Right> sidebar-open
+# Ctrl-O – Open Highlighted Mailbox
+
+# Sidebar
+set sidebar_visible = yes
+set sidebar_format = "%B%<F? [%F]>%* %<N?%N/>%S"
+set mail_check_stats
+
+color sidebar_indicator  default color17
+color sidebar_highlight  white   color238
+color sidebar_unread     cyan    default
+color sidebar_new        green   default
+color sidebar_flagged    red     default
+
+# bindings
+bind pager <up> previous-line
+bind pager <down> next-line
+bind index X collapse-all
+
+set header_cache = yes
+set message_cachedir = "~/.cache/neomutt" # Or any other suitable path
+
+# Only load the theme if it is installed (it is not part of this repo)
+source "`f=~/.config/neomutt/neonwolf-256.neomuttrc; [ -r $f ] && echo $f || echo /dev/null`"
+
+index-format-hook threadmark "~v" "▸"
+index-format-hook threadmark "!~v" " "
+set index_format='%Z %<[y?%<[m?%<[d?%(%H:%M )&%[%a %d]>&%[%b %d]>&%[%m/%y ]> %-15.15n %<M?%@threadmark@& >%s'
+
+# Ctrl-Alt-o: park a read-only neomutt on this thread in a tmux pane.
+# NOTE: continuation lines must NOT be indented - the leading whitespace ends
+# up inside the macro string and gets replayed as <space> (= <next-page>).
+# NOTE: neomutt has no <Ctrl-Alt-x> key names - only a fixed set of <...>
+# symbols (<C-Up>, <F8>, <PageUp>, ...).  Anything else in angle brackets is
+# silently taken as literal text, so the macro simply never fires.  Modifier
+# combos must be spelled with escapes: \Co = Ctrl-o, \e = Alt/Esc prefix,
+# hence \e\Co = Ctrl-Alt-o (verified: the terminal sends ESC ^O).
+#macro index,pager \e\Co \
+#"<enter-command>set nowait_key pipe_decode=no<enter>\
+#<pipe-message>~/.local/bin/mutt-peek >/dev/null 2>&1<enter>\
+#<enter-command>set wait_key<enter>" \
+#"peek at the series in a tmux pane"
+
+# b4: track the series under the cursor  (note: continuation lines must NOT be indented)
+macro index,pager t \
+"<enter-command>set pipe_decode=no wait_key=yes<enter>\
+<pipe-message>b4 review track -i linux-iio<enter>" \
+"track series with b4"
