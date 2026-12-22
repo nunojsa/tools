@@ -1,0 +1,4 @@
+# Settings for huge repos, included from gitconfig via includeIf
+[core]
+	fsmonitor = true
+	untrackedCache = true
