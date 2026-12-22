@@ -35,8 +35,8 @@ setopt cdsilent
 }
 source $HOME/.tools/zsh/plugins/sudo.plugin.zsh
 
-# theme
-source $HOME/.tools/zsh/themes/darkblood.zsh
+# Omarchy env, aliases, functions and tool init (no-op elsewhere)
+source $HOME/.tools/zsh/omarchy.zsh
 
 source $HOME/.tools/zsh/utils.zsh
 source $HOME/.tools/commonrc

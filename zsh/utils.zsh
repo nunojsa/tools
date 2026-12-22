@@ -13,14 +13,19 @@ alias -g ......='../../../../..'
 
 alias -- -='cd -'
 
-# List directory contents
-alias ls='ls --color=auto'
-alias lsa='ls --color=auto -lah'
-alias l='ls --color=auto -lah'
-alias ll='ls --color=auto -lh'
-alias la='ls --color=auto -lAh'
-alias lh='ls --color=auto -lh'
-alias ltr='ls --color=auto -ltr'
+# List directory contents. With eza (e.g. Omarchy, which aliases ls/lsa/lt/lta
+# to eza), only add ltr: eza's -t takes an argument, so 'ls -ltr' errors out.
+if (( $+commands[eza] )); then
+	alias ltr='eza -l --sort=modified'
+else
+	alias ls='ls --color=auto'
+	alias lsa='ls --color=auto -lah'
+	alias l='ls --color=auto -lah'
+	alias ll='ls --color=auto -lh'
+	alias la='ls --color=auto -lAh'
+	alias lh='ls --color=auto -lh'
+	alias ltr='ls --color=auto -ltr'
+fi
 
 takedir() {
 	mkdir -p $@ && cd ${@:$#}
