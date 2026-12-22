@@ -37,6 +37,8 @@ source $HOME/.tools/zsh/plugins/sudo.plugin.zsh
 
 # Omarchy env, aliases, functions and tool init (no-op elsewhere)
 source $HOME/.tools/zsh/omarchy.zsh
+# fzf widgets: Ctrl+Alt+F files, Ctrl+Alt+L git log, Ctrl+Alt+V variables
+source $HOME/.tools/zsh/fzf-widgets.zsh
 
 source $HOME/.tools/zsh/utils.zsh
 source $HOME/.tools/commonrc
