@@ -83,15 +83,5 @@ portkey-models() {
 	curl -s 'https://api.portkey.ai/v1/models' -H "x-portkey-api-key: ${PORTKEY_API_KEY}" | "${pipe_filter[@]}"
 }
 
-if [ -x "$(command -v tmux)" ] && [ -n "${DISPLAY}" ] && [ -z "${TMUX}" ]; then
-	if ! systemctl --user is-active --quiet tmux-desktop.service; then
-		systemctl --user start tmux-desktop.service
-	fi
-
-	if ! tmux ls | grep $USER | grep -q attached; then
-		tmux attach-session -t "${USER}" >/dev/null 2>&1
-	fi
-fi
-
 [[ -f "$HOME/.customrc" ]] && . "$HOME/.customrc"
 
