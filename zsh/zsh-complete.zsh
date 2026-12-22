@@ -27,14 +27,21 @@
 		return 1
 	fi
 
-	# so that we do not miss updates
-	cp ${git_comp} $HOME/.zsh/_git
-	fpath=($HOME/.zsh $fpath)
+	local comp_dir="$HOME/.cache/zsh/completions"
+
+	# Regenerate the patched copy only when it is missing or git's completion is
+	# newer (e.g. after a git update), instead of on every shell start. Note: in
+	# zsh, -nt is false when the second file does not exist, hence the ! -f.
+	if [[ ! -f ${comp_dir}/_git || ${git_comp} -nt ${comp_dir}/_git ]]; then
+		mkdir -p ${comp_dir}
+		sed -e '/.*_requested alias-commands.*/d' \
+			-e "s,\(.*_requested common-commands.*\),\
+				\t_requested alias-commands \&\& __git_zsh_cmd_alias\n\1," \
+			${git_comp} > ${comp_dir}/_git
+	fi
+	fpath=(${comp_dir} $fpath)
 
 	zstyle ':completion:*:*:git:*' tag-order ''
-	sed -i '/.*_requested alias-commands.*/d' $HOME/.zsh/_git
-	sed -i "s,\(.*_requested common-commands.*\),\
-		\t_requested alias-commands \&\& __git_zsh_cmd_alias\n\1," $HOME/.zsh/_git
 }
 
 zmodload zsh/complist
