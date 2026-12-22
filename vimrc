@@ -15,14 +15,10 @@ Plugin 'ludovicchabant/vim-gutentags'
 Plugin 'SirVer/ultisnips'
 " Snippets are separated from the engine. Add this if you want them:
 Plugin 'honza/vim-snippets'
-Plugin 'mileszs/ack.vim'
-Plugin 'kien/ctrlp.vim'
+" fuzzy finder (fzf's base vim plugin ships with the Arch fzf package)
+Plugin 'junegunn/fzf.vim'
 Plugin 'zefei/vim-wintabs'
 Plugin 'Valloric/YouCompleteMe'
-" Dependeny for vim-session
-Plugin 'xolox/vim-misc'
-" Session manager
-Plugin 'xolox/vim-session'
 " provides code outline (with f2 shortcut)
 Plugin 'yegappan/taglist'
 " provides neater statusline
@@ -102,9 +98,6 @@ let g:UltiSnipsEditSplit="vertical"
 
 nnoremap <silent> <F2> :TlistToggle<CR>
 
-" nmap <leader>a :tab split<CR>:Ack ""<Left>
-" kind of giving a go to reference feeling
-nmap <C-g> :tab split<CR>:Ack --type cc --type cpp <cword><CR>
 " wintabs
 "for buffers
 map <C-Left> <Plug>(wintabs_previous)
@@ -112,15 +105,8 @@ map <C-Right> <Plug>(wintabs_next)
 map <C-k> <Plug>(wintabs_close)
 noremap <F9> :WintabsAllBuffers<CR>
 
-" to open the search view - Ctrlp
-nnoremap <F6> :CtrlP<CR>
-let g:ctrlp_max_depth = 40
-let g:ctrlp_mruf_max = 250
-let g:ctrlp_max_files = 1000000
-
-" Session manager
-let g:session_default_to_last = 1
-let g:session_autosave = 'yes'
+" to open the search view - fzf
+nnoremap <F6> :Files<CR>
 
 set number
 set numberwidth=2
