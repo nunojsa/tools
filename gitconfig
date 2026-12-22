@@ -7,7 +7,8 @@
 [diff]
 	tool = meld
 	algorithm = histogram
-	colorMoved = plain
+	colorMoved = zebra
+	colorMovedWS = allow-indentation-change
 	renames = true
 	mnemonicPrefix = true
 [grep]
